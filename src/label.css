@@ -1,0 +1,127 @@
+/* Language Nutrition Label, v2 "aurora calm": each language is still a literal nutrition-facts panel
+   (heavy rules, right-aligned amounts, a % column), because the paper proposes exactly that kind of label for language
+   AI; now set as a glass card on a light aurora wash, with big tabular numbers. */
+
+.lbl {
+  --l-ink: #0E100C;
+  --l-ink-2: #33475A;
+  --l-muted: #566676;            /* small text on glass: 5.5:1+ */
+  --l-rule: #0E100C;
+  --l-hair: rgb(14 16 12 / .12);
+  --l-num: #3F5214;              /* % column: deep teal, 6:1+ on glass */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28px max(20px, calc((100% - 1280px) / 2)) 44px;
+  background: var(--mist);
+  color: var(--l-ink);
+  font: 400 15px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.lbl::before, .lbl::after { content: ''; position: absolute; inset: -80px; z-index: -1; pointer-events: none; }
+.lbl::before { background: var(--aurora); opacity: .5; filter: blur(40px) saturate(1.1); animation: lbl-drift 40s ease-in-out infinite alternate; }
+.lbl::after { background: linear-gradient(180deg, rgb(244 247 248 / .1), rgb(244 247 248 / .5) 55%, rgb(244 247 248 / .7)), var(--grain); }
+@keyframes lbl-drift { to { transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .lbl::before { animation: none; } }
+html:has(body > #app > .lbl), body:has(> #app > .lbl) { margin: 0; background: var(--mist); }
+
+.lbl *, .lbl *::before, .lbl *::after { box-sizing: border-box; }
+.lbl ::selection { background: rgb(212 243 107 / .45); }
+.lbl h1, .lbl h2, .lbl h3, .lbl p { margin: 0; }
+.lbl :focus-visible { outline: 2px solid #8B7CF6; outline-offset: 2px; border-radius: 4px; }
+
+.lbl-head, .nl, .lbl-skel, .lbl-foot {
+  background: rgb(255 255 255 / .74); border: var(--glass-border); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ---------- header ---------- */
+.lbl-head { position: relative; overflow: hidden; margin-bottom: 22px; padding: 34px 40px 32px; border-radius: 34px; }
+.lbl-head::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(40% 80% at 100% 0%, rgb(185 168 255 / .22), transparent 70%), radial-gradient(35% 70% at 85% 100%, rgb(212 243 107 / .25), transparent 70%); }
+.lbl-head .lbrand a { font: 400 30px/1 var(--font-display); text-decoration: none; letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #9BC53D, #8B7CF6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lbl-head h1 { font: 400 clamp(44px, 7vw, 84px)/0.98 var(--font-display); letter-spacing: -0.025em; margin: 14px 0 18px; color: var(--l-ink); }
+.nlede { font-size: 18px; line-height: 1.6; color: var(--l-ink-2); max-width: 70ch; text-wrap: pretty; }
+.nlede b { color: var(--l-ink); font-weight: 700; padding: 0 4px; border-radius: 6px; background: linear-gradient(120deg, rgb(255 213 138 / .7), rgb(255 176 138 / .5)); }
+.nlede cite { font: italic 400 21px/1 var(--font-display); color: var(--l-ink); }
+.how { margin-top: 16px; display: inline-block; padding: 8px 14px; border-radius: var(--r-pill); background: rgb(14 16 12 / .05); font-size: 14px; color: var(--l-ink-2); }
+.lbl .lbl-sub { font: 400 40px/1.05 var(--font-display); letter-spacing: -0.015em; margin: 44px 0 18px; color: var(--l-ink); }
+
+.nl-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); align-items: start; }
+.nl-grid.first { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+
+/* ---------- the panel ---------- */
+.nl { position: relative; overflow: hidden; border-radius: var(--r-3); padding: 24px 24px 20px; }
+.nl::before { content: ''; position: absolute; inset: 0 0 auto; height: 220px; z-index: -1;
+  background: radial-gradient(70% 100% at 0% 0%, rgb(212 243 107 / .3), transparent 70%), radial-gradient(60% 100% at 100% 0%, rgb(230 249 168 / .35), transparent 70%); }
+.nl.first::before { background: radial-gradient(70% 100% at 0% 0%, rgb(212 243 107 / .5), transparent 70%), radial-gradient(70% 100% at 100% 0%, rgb(185 168 255 / .4), transparent 70%); }
+.nl header { padding-bottom: 12px; border-bottom: 9px solid var(--l-rule); border-radius: 0 0 3px 3px; }
+.nl h2 { font: 400 40px/1 var(--font-display); letter-spacing: -0.015em; color: var(--l-ink); }
+.nl h2 span { display: block; margin-top: 6px; font: 700 26px/1.15 var(--font); letter-spacing: 0; color: var(--l-ink-2); }
+.nl.first h2 { font-size: 46px; }
+.nl .tier { display: inline-block; margin-top: 12px; padding: 4px 11px; border-radius: var(--r-pill); font-size: 13px; font-weight: 650;
+  color: #fff; background: linear-gradient(120deg, #5E7A1E, #8B7CF6); }
+.nl:not(.first) .tier { color: var(--l-ink-2); background: rgb(14 16 12 / .07); }
+.serving { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 4px solid var(--l-rule); font-size: 14.5px; color: var(--l-ink-2); }
+.serving b { font-weight: 800; color: var(--l-ink); }
+.nl h3 { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 5px; border-bottom: 1px solid var(--l-rule);
+  font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--l-ink); }
+.nl h3:not(:first-of-type) { border-top: 4px solid var(--l-rule); margin-top: -1px; }
+.nl .dv { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; text-transform: none; color: var(--l-muted); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto 56px; gap: 12px; align-items: baseline; padding: 7px 0;
+  border-bottom: 1px solid var(--l-hair); font-size: 14.5px; }
+.row .k { font-weight: 650; color: var(--l-ink); }
+.row.stack { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.row.stack .v { text-align: left; font-size: 15px; }
+.row.stack .p { display: none; }
+.row.sub .k { font-weight: 500; padding-left: 14px; color: var(--l-ink-2); }
+.row .v { font: 700 19px/1.1 var(--font); letter-spacing: -0.01em; text-align: right; color: var(--l-ink); }
+.row.sub .v { font-weight: 600; font-size: 17px; }
+.row .p { text-align: right; font: 800 20px/1.1 var(--font); letter-spacing: -0.02em; color: var(--l-num); }
+.row[aria-busy='true'] .v { color: var(--l-muted); }
+.row .nd { font-weight: 600; color: var(--l-ink-2); }
+.nl .nfoot { padding-top: 12px; border-top: 4px solid var(--l-rule); margin-top: -1px; font-size: 13.5px; line-height: 1.5; color: var(--l-ink-2); }
+.nl .nfoot b { display: inline-block; padding: 0 6px; border-radius: 8px; font: 800 22px/1.2 var(--font); letter-spacing: -0.02em; color: #5A2A00;
+  background: linear-gradient(120deg, rgb(255 213 138 / .8), rgb(255 176 138 / .6)); }
+
+.lbl-skel { height: 70vh; border-radius: var(--r-3); }
+.lbl-foot { margin-top: 28px; padding: 14px 22px; border-radius: var(--r-pill); color: var(--l-muted); font-size: 13px; background: rgb(255 255 255 / .55); }
+
+@media (max-width: 560px) {
+  .lbl { padding: 12px 12px 28px; }
+  .lbl-head { padding: 26px 20px 22px; border-radius: 26px; }
+  .nlede { font-size: 16.5px; }
+  .lbl .lbl-sub { font-size: 32px; margin-top: 32px; }
+  .nl { padding: 20px 18px 16px; }
+  .nl-grid, .nl-grid.first { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  html:has(body > #app > .lbl), body:has(> #app > .lbl) { background: #fff; }
+  .lbl { background: #fff; padding: 0; overflow: visible; }
+  .lbl::before, .lbl::after, .nl::before, .lbl-head::before { display: none; }
+  .lbl-head, .nl, .lbl-foot { background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1.5px solid #000; }
+  .lbl-head .lbrand a { background: none; color: #000; }
+  .nl .tier { color: #000; background: none; padding: 0; }
+  .nl { break-inside: avoid; }
+}
+
+/* Supported languages sit four across: tighter type so "Listens with" and its value share one line. */
+.nl-grid:not(.first) .nl { padding: 22px 18px 18px; }
+.nl-grid:not(.first) .row:not(.stack) { grid-template-columns: minmax(0, 1fr) auto 46px; gap: 8px; font-size: 13.5px; }
+.nl-grid:not(.first) .row.stack { font-size: 13.5px; }
+.nl-grid:not(.first) .row .v { font-size: 16px; }
+.nl-grid:not(.first) .row.sub .v { font-size: 15px; }
+.nl-grid:not(.first) .row .p { font-size: 17px; }
+.nl-grid:not(.first) .row.sub .k { padding-left: 10px; }
+
+/* Decorative voice orb in the header (DESIGN.md ingredient 3), wide screens only. */
+.lbl-orb { position: absolute; right: 7%; top: 50%; width: 220px; aspect-ratio: 1; border-radius: 50%; transform: translateY(-50%);
+  background: var(--orb); box-shadow: var(--orb-glow); animation: lbl-breathe 4s ease-in-out infinite; }
+@keyframes lbl-breathe { 50% { transform: translateY(-50%) scale(1.04); } }
+@media (max-width: 1180px) { .lbl-orb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lbl-orb { animation: none; } }
+@media print { .lbl-orb { display: none; } }

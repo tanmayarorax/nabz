@@ -1,0 +1,147 @@
+// Every sentence Nabz says on a phone call, per language, written the way a warm grandchild or nurse says it.
+// The voice pipeline pre-renders each to public/voice/<lang>/call_<key>.mp3 (human voice). Until a clip exists the call falls
+// back to Twilio <Say> with the language's most natural Google voice. {s} {d} {g} {x} are filled at call time.
+// SPEC §5: no "safe"/"normal"/"fine" verdicts, no diagnosis, no dose advice (tests/call.test.ts greps these).
+import type { Lang } from '../../src/types.js';
+
+export type CallLang = 'ta' | 'hi' | 'en';
+export const CALL_LANGS: CallLang[] = ['ta', 'hi', 'en'];
+export const isCallLang = (l: unknown): l is CallLang => l === 'ta' || l === 'hi' || l === 'en';
+
+export const LINE_KEYS = [
+  'lang_pick', 'hello', 'ask_bp', 'keys_bp', 'ask_sugar', 'keys_sugar', 'ask_med_bp', 'ask_med_sugar', 'ask_med_other', 'ask_meds_all',
+  'keys_yesno', 'ask_symptoms', 'didnt_catch', 'move_on', 'q_right',
+  'rb_bp', 'rb_sugar', 'rb_sugar_fasting', 'rb_sugar_post', 'rb_med_bp_yes', 'rb_med_bp_no', 'rb_med_sugar_yes', 'rb_med_sugar_no',
+  'rb_med_other_yes', 'rb_med_other_no', 'rb_meds_all_yes', 'rb_meds_all_no', 'rb_symptoms', 'rb_no_symptoms',
+  'emergency', 'emergency_family', 'connecting', 'check_today', 'hypo_aid', 'logged', 'bye',
+] as const;
+export type LineKey = (typeof LINE_KEYS)[number];
+
+export const CALL_LINES: Record<CallLang, Record<LineKey, string>> = {
+  ta: {
+    lang_pick: 'தமிழுக்கு 1 அழுத்துங்க.',
+    hello: 'வணக்கம்! நான் நப்ஸ் பேசறேன்.',
+    ask_bp: 'இன்னைக்கு BP பார்த்தீங்களா? நம்பர் சொல்லுங்க.',
+    keys_bp: 'பட்டன்லயும் போடலாம்: மேல் நம்பர், ஸ்டார், கீழ் நம்பர், அப்புறம் ஹாஷ்.',
+    ask_sugar: 'சுகர் எவ்வளவு? சாப்பிடறதுக்கு முன்னாடியா, அப்புறமா?',
+    keys_sugar: 'பட்டன்லயும் சுகர் நம்பர் போட்டு, ஹாஷ் அழுத்தலாம்.',
+    ask_med_bp: 'BP மாத்திரை போட்டாச்சா?',
+    ask_med_sugar: 'சுகர் மாத்திரை போட்டாச்சா?',
+    ask_med_other: 'இன்னைக்கு மாத்திரை போட்டாச்சா?',
+    ask_meds_all: 'இன்னைக்கு எல்லா மாத்திரையும் போட்டாச்சா?',
+    keys_yesno: 'ஆமான்னா 1, இல்லன்னா 2 அழுத்துங்க.',
+    ask_symptoms: 'இன்னைக்கு உடம்புல ஏதாவது கஷ்டம் இருக்கா?',
+    didnt_catch: 'மன்னிச்சிடுங்க, சரியா கேக்கல. இன்னொரு தடவை சொல்லுங்க.',
+    move_on: 'பரவாயில்ல, அடுத்த கேள்விக்கு போகலாம்.',
+    q_right: 'சரியா? ஆமான்னா 1, இல்லன்னா 2.',
+    rb_bp: 'BP {s} by {d}.',
+    rb_sugar: 'சுகர் {g}.',
+    rb_sugar_fasting: 'சுகர் {g}, சாப்பிடறதுக்கு முன்னாடி.',
+    rb_sugar_post: 'சுகர் {g}, சாப்பிட்ட அப்புறம்.',
+    rb_med_bp_yes: 'BP மாத்திரை போட்டாச்சு.',
+    rb_med_bp_no: 'BP மாத்திரை போடல.',
+    rb_med_sugar_yes: 'சுகர் மாத்திரை போட்டாச்சு.',
+    rb_med_sugar_no: 'சுகர் மாத்திரை போடல.',
+    rb_med_other_yes: 'மாத்திரை போட்டாச்சு.',
+    rb_med_other_no: 'மாத்திரை போடல.',
+    rb_meds_all_yes: 'எல்லா மாத்திரையும் போட்டாச்சு.',
+    rb_meds_all_no: 'எல்லா மாத்திரையும் போடல.',
+    rb_symptoms: 'நீங்க சொன்னது: {x}.',
+    rb_no_symptoms: 'இன்னைக்கு கஷ்டம் எதுவும் இல்ல.',
+    emergency: 'இது அவசரம். உடனே 108-க்கு கால் பண்ணுங்க. பக்கத்துல யாராவது இருந்தா கூப்பிடுங்க.',
+    emergency_family: 'உங்க குடும்பத்தோட இப்பவே பேச, 1 அழுத்துங்க.',
+    connecting: 'இணைக்கிறேன், லைன்லயே இருங்க.',
+    check_today: 'இன்னைக்கே உங்க டாக்டருக்கு கால் பண்ணுங்க. மாத்திரை மாத்தறதுக்கு முன்னாடி டாக்டர்கிட்ட கேளுங்க.',
+    hypo_aid: 'இப்பவே மூணு ஸ்பூன் சர்க்கரை, இல்லன்னா குளுக்கோஸ் சாப்பிடுங்க. பதினஞ்சு நிமிஷம் கழிச்சு திரும்ப சுகர் பாருங்க.',
+    logged: 'குறிச்சுக்கிட்டேன். நாளைக்கு பேசலாம்!',
+    bye: 'வணக்கம்!',
+  },
+  hi: {
+    lang_pick: 'हिंदी के लिए 2 दबाइए.',
+    hello: 'नमस्ते जी! मैं नब्ज़ बोल रही हूँ.',
+    ask_bp: 'आज BP नापा? नंबर बताइए.',
+    keys_bp: 'बटन से भी डाल सकते हैं: ऊपर वाला नंबर, स्टार, नीचे वाला नंबर, फिर हैश.',
+    ask_sugar: 'शुगर कितनी आई? खाने से पहले, या खाने के बाद?',
+    keys_sugar: 'बटन से भी शुगर का नंबर डालकर हैश दबा सकते हैं.',
+    ask_med_bp: 'BP की गोली ली?',
+    ask_med_sugar: 'शुगर की गोली ली?',
+    ask_med_other: 'आज की दवा ली?',
+    ask_meds_all: 'आज सारी दवाइयाँ ले लीं?',
+    keys_yesno: 'हाँ के लिए 1, नहीं के लिए 2 दबाइए.',
+    ask_symptoms: 'आज कोई तकलीफ़ है?',
+    didnt_catch: 'माफ़ कीजिए, साफ़ सुनाई नहीं दिया. एक बार फिर बोलिए.',
+    move_on: 'कोई बात नहीं, अगले सवाल पर चलते हैं.',
+    q_right: 'सही है? हाँ के लिए 1, नहीं के लिए 2.',
+    rb_bp: 'BP {s} बाई {d}.',
+    rb_sugar: 'शुगर {g}.',
+    rb_sugar_fasting: 'शुगर {g}, खाली पेट.',
+    rb_sugar_post: 'शुगर {g}, खाने के बाद.',
+    rb_med_bp_yes: 'BP की गोली ले ली.',
+    rb_med_bp_no: 'BP की गोली नहीं ली.',
+    rb_med_sugar_yes: 'शुगर की गोली ले ली.',
+    rb_med_sugar_no: 'शुगर की गोली नहीं ली.',
+    rb_med_other_yes: 'दवा ले ली.',
+    rb_med_other_no: 'दवा नहीं ली.',
+    rb_meds_all_yes: 'सारी दवाइयाँ ले लीं.',
+    rb_meds_all_no: 'सारी दवाइयाँ नहीं लीं.',
+    rb_symptoms: '{x}.',
+    rb_no_symptoms: 'आज कोई तकलीफ़ नहीं.',
+    emergency: 'यह इमरजेंसी है. अभी 108 पर फ़ोन कीजिए. पास में कोई हो तो उन्हें बुलाइए.',
+    emergency_family: 'अपने परिवार से अभी बात करने के लिए 1 दबाइए.',
+    connecting: 'जोड़ रही हूँ, लाइन पर रहिए.',
+    check_today: 'आज ही अपने डॉक्टर को फ़ोन कीजिए. दवा बदलने से पहले डॉक्टर से पूछिए.',
+    hypo_aid: 'अभी तीन चम्मच चीनी या ग्लूकोज़ खाइए. पंद्रह मिनट बाद शुगर फिर से नापिए.',
+    logged: 'नोट कर लिया. कल फिर बात करेंगे!',
+    bye: 'नमस्ते!',
+  },
+  en: {
+    lang_pick: 'For English, press 3.',
+    hello: 'Hello! This is Nabz, calling for your daily check-in.',
+    ask_bp: 'Did you check your BP today? Tell me the numbers.',
+    keys_bp: 'You can also use the keypad: the top number, star, the bottom number, then hash.',
+    ask_sugar: 'What was your sugar? Before food, or after?',
+    keys_sugar: 'You can also type the sugar number on the keypad, then press hash.',
+    ask_med_bp: 'Did you take your BP tablet today?',
+    ask_med_sugar: 'Did you take your sugar tablet today?',
+    ask_med_other: 'Did you take your tablet today?',
+    ask_meds_all: 'Did you take all your tablets today?',
+    keys_yesno: 'Press 1 for yes, 2 for no.',
+    ask_symptoms: 'Any trouble in your body today?',
+    didnt_catch: "Sorry, I didn't catch that. Please say it once more.",
+    move_on: "No problem, let's go to the next question.",
+    q_right: 'Is that right? Press 1 for yes, 2 for no.',
+    rb_bp: 'BP {s} by {d}.',
+    rb_sugar: 'Sugar {g}.',
+    rb_sugar_fasting: 'Sugar {g}, before food.',
+    rb_sugar_post: 'Sugar {g}, after food.',
+    rb_med_bp_yes: 'You took your BP tablet.',
+    rb_med_bp_no: 'You did not take your BP tablet.',
+    rb_med_sugar_yes: 'You took your sugar tablet.',
+    rb_med_sugar_no: 'You did not take your sugar tablet.',
+    rb_med_other_yes: 'You took your tablet.',
+    rb_med_other_no: 'You did not take your tablet.',
+    rb_meds_all_yes: 'You took all your tablets.',
+    rb_meds_all_no: 'You did not take all your tablets.',
+    rb_symptoms: 'You have {x}.',
+    rb_no_symptoms: 'No trouble today.',
+    emergency: 'This is an emergency. Call 108 right now. If someone is near you, call them.',
+    emergency_family: 'To talk to your family now, press 1.',
+    connecting: 'Connecting you. Please stay on the line.',
+    check_today: 'Please call your doctor today. Ask your doctor before changing medicines.',
+    hypo_aid: 'Eat three spoons of sugar or glucose now. Check your sugar again in 15 minutes.',
+    logged: 'Noted. Talk to you tomorrow!',
+    bye: 'Goodbye!',
+  },
+};
+
+/** Lines with a {placeholder} are spoken with <Say> (or assembled clips), never pre-rendered whole. */
+export const DYNAMIC: ReadonlySet<LineKey> = new Set(['rb_bp', 'rb_sugar', 'rb_sugar_fasting', 'rb_sugar_post', 'rb_symptoms']);
+
+/** Twilio <Say> fallback voices (twilio.com/docs/voice/twiml/say/text-speech): Google Chirp3-HD is the most human-sounding family. */
+export const SAY_VOICE: Record<CallLang, string> = {
+  ta: 'Google.ta-IN-Chirp3-HD-Aoede',
+  hi: 'Google.hi-IN-Chirp3-HD-Aoede',
+  en: 'Google.en-IN-Chirp3-HD-Aoede',
+};
+
+export const fillLine = (t: string, v: Record<string, string | number> = {}) => t.replace(/\{(\w)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));

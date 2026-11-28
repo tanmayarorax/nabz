@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Nabz: spoken in Tamil, read in English. A daily voice check-in for BP and sugar</title>
+<meta name="description" content="Elders say their blood pressure and sugar out loud, in Tamil, Hindi or English. Rules alert the family when it matters. The doctor reads the month in English. Nothing leaves the phone.">
+<meta name="theme-color" content="#1D47B8">
+<link rel="canonical" href="https://nabz-health.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nabz: spoken in Tamil, read in English">
+<meta property="og:description" content="A daily voice check-in for BP and sugar. The elder speaks her language; the family is alerted; the doctor reads the month in English.">
+<meta property="og:url" content="https://nabz-health.vercel.app/">
+<meta property="og:image" content="https://nabz-health.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Tamil sentence about blood pressure with the filler words struck out, beside the clean English line a doctor reads.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nabz-health.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Tamil:wght@400;500;600;700;800&family=Anek+Devanagari:wght@400;500;600;700;800&family=Anek+Bangla:wght@400;600;800&family=Anek+Telugu:wght@400;600;800&family=Anek+Kannada:wght@400;600;800&family=Inter+Tight:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="/src/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="wordmark" href="/" aria-label="Nabz, home">nabz <span lang="hi">नब्ज़</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#safety">Safety</a>
+    <a href="#fair">Language</a>
+    <a href="#pays">Who pays</a>
+  </nav>
+  <a class="btn btn-light top-cta" href="/app?demo=ta">Try the live demo</a>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO: aurora, wordmark, the read-back moment in a phone -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="aurora aurora-deep" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="hero-copy">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span>A daily voice check-in for BP and sugar</p>
+    <p class="hero-mark" aria-hidden="true">nabz</p>
+    <h1 id="hero-title" class="display lines">
+      <span class="line"><span data-line style="--i:0" data-h1>Spoken in Tamil.</span></span>
+      <span class="line"><span data-line style="--i:1">Read in English.</span></span>
+    </h1>
+    <p class="standfirst">Every morning Nabz asks out loud, in their own language: BP? Sugar? Tablets taken? Family in another city hears when it matters. The doctor reads the whole month in English, in fifteen seconds.</p>
+    <div class="actions">
+      <a class="btn btn-light btn-big" href="/app?demo=ta">Try the live demo</a>
+      <a class="textlink" data-doctor-link href="/app?demo=ta">I’m a doctor: show me a patient’s month</a>
+    </div>
+  </div>
+
+  <div class="stage" data-stage aria-label="The Nabz app reading back a blood pressure in Tamil" role="img">
+    <div class="float f-phone" style="--depth:.06">
+      <div class="device">
+        <div class="device-screen">
+          <span class="island" aria-hidden="true"></span>
+          <div class="app">
+            <div class="app-status"><span>7:42</span><span class="app-bars"><i></i><i></i><i></i></span></div>
+            <div class="app-top"><span class="app-mark">nabz</span><span class="app-step">1 / 4</span></div>
+            <p class="app-q" lang="ta">இன்னைக்கு BP எவ்வளவு?</p>
+            <div class="orb orb-speaking"><span class="orb-ring"></span><span class="orb-ring r2"></span><span class="orb-core"></span></div>
+            <p class="app-heard" lang="ta">நீங்க சொன்னது</p>
+            <p class="app-read"><span class="app-unit">BP</span><span class="app-num">180<span class="app-slash">/</span>90</span></p>
+            <p class="app-ok" lang="ta">சரியா?</p>
+            <p class="app-hint" lang="ta">ஆமா-ன்னோ இல்ல-ன்னோ சொல்லுங்க</p>
+            <div class="app-yn">
+              <span class="app-yes" lang="ta">ஆமா</span>
+              <span class="app-no" lang="ta">இல்ல</span>
+            </div>
+            <span class="app-home" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="float f-a" style="--depth:.22"><div class="proof bob" style="--b:0s">
+      <span class="proof-ic ic-tick" aria-hidden="true"></span>
+      <div><p class="proof-k">Read back</p><p class="proof-v"><b>BP 180/90</b> · சரியா? → ஆமா</p></div>
+    </div></div>
+    <div class="float f-b" style="--depth:.14"><div class="proof proof-msg bob" style="--b:-2.4s">
+      <p class="proof-k"><span class="proof-av" aria-hidden="true">K</span>Karthik · WhatsApp alert</p>
+      <p class="proof-msgtext">“Amma’s BP was 182/112 today. Please call her.”</p>
+    </div></div>
+    <div class="float f-c" style="--depth:.3"><div class="proof bob" style="--b:-4.1s">
+      <p class="proof-k">Dr Rao · 30 days in 15 s</p>
+      <span class="spark" aria-hidden="true"><i style="--h:.55"></i><i style="--h:.62"></i><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.58"></i><i style="--h:.66"></i><i style="--h:.92" class="hi"></i><i style="--h:.6"></i><i style="--h:.54"></i><i style="--h:.64"></i><i style="--h:.86" class="hi"></i><i style="--h:.57"></i><i style="--h:.61"></i><i style="--h:.52"></i></span>
+    </div></div>
+    <div class="float f-d" style="--depth:.18"><div class="proof proof-em bob" style="--b:-1.2s">
+      <span class="em-108" aria-hidden="true">108</span>
+      <div><p class="proof-k">Stroke sign heard</p><p class="proof-v"><b>Call 108 now</b></p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 2. RAW TO CLEAN: the sponsor's "Filler removed" move -->
+<section class="speech" aria-labelledby="speech-title">
+  <div class="aurora aurora-light" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="speech-panel glass" data-reveal>
+    <div class="speech-head">
+      <div>
+        <h2 id="speech-title" class="eyebrow">Filler removed</h2>
+        <p class="who" data-who>Meenakshi Paati, 72, Madurai. Morning check‑in.</p>
+      </div>
+      <div class="speech-ctl">
+        <div class="langs" role="group" aria-label="Show the example in">
+          <button type="button" class="lang" data-lang="ta" aria-pressed="true" lang="ta">தமிழ்</button>
+          <button type="button" class="lang" data-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
+          <button type="button" class="lang" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button type="button" class="hear off" data-hear>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none"/></svg>
+          <span data-hear-label>Hear Nabz’s greeting, in Tamil</span>
+        </button>
+      </div>
+    </div>
+    <figure class="hero-voice" aria-label="What she said, and what her doctor reads">
+      <div class="half half-said">
+        <p class="half-k"><span class="mini-orb" aria-hidden="true"></span>What she said</p>
+        <p class="said" data-said lang="ta"><s>அது வந்து,</s> BP நூத்தி எண்பது by தொண்ணூறு, <s>um,</s> தலை வலி இல்ல, ஆனா, <s>பாருங்க,</s> கொஞ்சம் மயக்கமா இருக்கு</p>
+      </div>
+      <div class="half half-clean">
+        <p class="half-k">What her doctor reads</p>
+        <p class="clean" data-clean>BP 180/90. No headache. Some dizziness.</p>
+      </div>
+      <figcaption class="rule"><span class="rule-tag">Rule</span>BP at or above 180/110 sets “Call your doctor today” and nudges the family on WhatsApp. A rule decides that, not a model.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. THE PROBLEM, IN NUMBERS (night aurora) -->
+<section class="ledger" id="problem" aria-labelledby="problem-title">
+  <div class="aurora aurora-night" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ledger-in">
+    <h2 id="problem-title" class="h2"><span class="soft">Diagnosed is</span> not controlled.</h2>
+    <dl class="figures">
+      <div class="fig" data-reveal><dt class="n">315<span class="u">M</span></dt><dd>Indians have high blood pressure. <cite>ICMR-INDIAB, Lancet Diabetes &amp; Endocrinology, 2023</cite></dd></div>
+      <div class="fig" data-reveal><dt class="n">101<span class="u">M</span></dt><dd>have diabetes, and 136 million more have prediabetes. <cite>ICMR-INDIAB, 2023</cite></dd></div>
+      <div class="fig" data-reveal><dt class="n">37<span class="u">%</span></dt><dd>of Indians with hypertension are even diagnosed. Only 30 percent are treated. <cite>WHO, 2023</cite></dd></div>
+      <div class="fig" data-reveal><dt class="n"><span class="u u-pre">$</span>4.58<span class="u">T</span></dt><dd>lost to non-communicable disease and mental illness in India, 2012–2030. More than India’s whole 2025 GDP. <cite>WEF and Harvard School of Public Health, 2014</cite></dd></div>
+    </dl>
+    <dl class="figures-2">
+      <div class="fig2" data-reveal><dt>4.6<span class="u">M</span></dt><dd>deaths could be averted by 2040 if 67 million more people got effective treatment. <cite>WHO, 2023</cite></dd></div>
+      <div class="fig2" data-reveal><dt>63<span class="u">%</span></dt><dd>of deaths in India, by the higher estimate, come from non-communicable disease (60 by the lower). <cite>SRS 2024; WHO</cite></dd></div>
+      <div class="fig2" data-reveal><dt>10.67<span class="u">%</span></dt><dd>of Indians speak English. Health apps are built for them. <cite>Census of India, 2011</cite></dd></div>
+      <div class="fig2" data-reveal><dt>347<span class="u">M</span></dt><dd>Indians will be over 60 by 2050, up from 149 million in 2022. <cite>UNFPA India Ageing Report, 2023</cite></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS: thirty mornings, one page -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="how-head" data-reveal>
+    <h2 id="how-title" class="h2">Thirty mornings,<br>one page.</h2>
+    <p class="body">Four questions a day, answered out loud: BP, sugar, tablets, and “any trouble today?”. Nabz reads every answer back for a yes or no. A month of scattered mornings becomes one page a doctor can read between two patients.</p>
+  </div>
+  <figure class="month glass" data-reveal>
+    <div class="month-svg" data-month role="img" aria-label="Diagram: 120 scattered answers from 30 mornings are pulled into one ribbon, then laid out as a 30-day grid of BP, sugar, tablets and symptoms."></div>
+    <figcaption class="month-cap">The grid is Paati’s demo month as Nabz stores it: BP, sugar, tablets and symptoms, one column a day. Teal is a reading logged, amber is a day her doctor should hear about, marigold is a missed tablet.</figcaption>
+  </figure>
+  <ol class="beats">
+    <li class="glass" data-reveal><span class="beat-n" aria-hidden="true">01</span><h3>Paati speaks</h3><p>“Nooththi enbadhu by thoNNooru.” Nabz hears 180 by 90 and asks, in Tamil, if that is right. Big yes and no buttons are always there; typing is too.</p></li>
+    <li class="glass" data-reveal><span class="beat-n" aria-hidden="true">02</span><h3>Karthik knows</h3><p>When a rule fires, her son gets a WhatsApp message she sends with one tap. Three missed days of tablets nudge the family, not the doctor.</p></li>
+    <li class="glass" data-reveal><span class="beat-n" aria-hidden="true">03</span><h3>Dr Rao sees the month</h3><p>One line, then the trends: BP average, high readings, fasting sugar, adherence per medicine, and her own words beside the clean English.</p></li>
+  </ol>
+</section>
+
+<!-- 5. THE REAL PRODUCT -->
+<section class="real" aria-labelledby="real-title">
+  <div class="aurora aurora-calm" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="real-copy" data-reveal>
+    <h2 id="real-title" class="h2">Her morning,<br>about a minute.</h2>
+    <p class="body">This is the app, not a mock-up. The loop is a screen recording of the Tamil demo with the pauses cut. Press play to run the real thing here, hands-free and in real time, with a seeded month behind it.</p>
+  </div>
+  <div class="mosaic">
+    <div class="bezel">
+      <div class="tile phone" data-demo>
+        <video data-loop muted loop playsinline preload="none" width="390" height="844" poster="/landing/app-checkin.jpg" aria-label="Screen recording of the Tamil demo check-in, with the pauses cut"><source src="/landing/demo-ta.mp4" type="video/mp4"></video>
+        <button type="button" class="play" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play the live demo here</span></button>
+      </div>
+    </div>
+    <figure class="tile shot shot-doctor glass"><img src="/landing/doctor-month.jpg" width="1440" height="900" alt="The doctor view: a one-line summary, BP and sugar trends, adherence and flags for 30 days" loading="lazy" decoding="async" data-shot><figcaption>The doctor’s month, in English.</figcaption></figure>
+    <figure class="tile shot shot-family glass"><img src="/landing/app-verdict.jpg" width="780" height="900" alt="The verdict screen: call your doctor today, with a button to message her son" loading="lazy" decoding="async" data-shot><figcaption>The verdict, spoken and shown. Never an all-clear.</figcaption></figure>
+    <p class="tile quote glass">“Karthik, Amma’s BP was 182/112 today. Please call her.”<span>The family message, prefilled. She taps send; Nabz sends nothing on its own.</span></p>
+  </div>
+</section>
+
+<!-- 6. SAFETY BY DESIGN -->
+<section class="safety" id="safety" aria-labelledby="safety-title">
+  <div class="safety-head" data-reveal>
+    <h2 id="safety-title" class="h2 stepped"><span>Rules decide.</span><span class="indent">Not the AI.</span></h2>
+    <p class="body">Every alert comes from a fixed rule you can read below. The AI can only add a “call your doctor today”; it can never lower a level or raise an emergency. Nabz never gives an all-clear, never diagnoses, and never changes a dose. The one instruction it gives is first aid for low sugar.</p>
+  </div>
+
+  <ul class="trio" aria-label="The three things Nabz can say">
+    <li class="vcard v-calm" data-reveal><p class="vcard-k">Most mornings</p><p class="vcard-t">Noted.</p><p class="vcard-b">“See you tomorrow.” Today’s tile and the streak. No verdict on her health.</p></li>
+    <li class="vcard v-warm" data-reveal><p class="vcard-k">A rule fired</p><p class="vcard-t">Call your doctor today.</p><p class="vcard-b">BP 180 over 110 or higher, sugar above 300, three missed days. Spoken, shown, family nudged.</p></li>
+    <li class="vcard v-em" data-reveal><p class="vcard-k">Emergency</p><p class="vcard-t">Call 108 now.</p><span class="vcard-108" aria-hidden="true">108</span><p class="vcard-b">A stroke sign, chest pain, sugar below 54. One full-screen button, family message ready.</p></li>
+  </ul>
+
+  <form class="try glass" data-try autocomplete="off">
+    <label for="try-input">Try a sentence a patient might say</label>
+    <div class="try-row">
+      <input id="try-input" name="q" type="text" lang="mul" placeholder="BP 190 by 120, pechu kozharudhu" required>
+      <button class="btn btn-solid" type="submit">Check it</button>
+    </div>
+    <div class="chips" role="group" aria-label="Examples">
+      <button type="button" class="chip" data-ex="BP nooththi thonnooru by nooththi irubadhu, pechu kozharudhu, oru pakkam kai kaal varala">Tamil: 190/120, slurred speech</button>
+      <button type="button" class="chip" data-ex="sugar pachas hai, thoda chakkar aa raha hai, pasina bhi">Hindi: sugar 50, dizzy</button>
+      <button type="button" class="chip" data-ex="BP 150 by 92, no headache, sugar 140 fasting">English: 150/92, no headache</button>
+    </div>
+    <output class="verdict" data-verdict for="try-input" aria-live="polite"></output>
+  </form>
+
+  <div class="rules-wrap glass">
+  <table class="rules">
+    <caption class="sr">Nabz alert rules</caption>
+    <thead><tr><th scope="col">Level</th><th scope="col">When she says or reads</th><th scope="col">What Nabz does</th></tr></thead>
+    <tbody class="g-em">
+      <tr data-rule="bp_crisis|bp_emerg|hypertensive_crisis"><th scope="rowgroup" rowspan="6" class="lvl"><span class="em">Call 108 now</span></th><td>BP 180 over 120 or higher, with chest pain, breathlessness, a severe headache, confusion, weakness on one side, face droop, slurred speech or loss of vision</td><td>Full screen, one big “Call 108” button, family message ready</td></tr>
+      <tr data-rule="stroke"><td>Any stroke sign, even on its own: face droop, weakness on one side, slurred speech</td><td>Same takeover</td></tr>
+      <tr data-rule="chest|cardiac|mi_"><td>Chest pain with sweating, breathlessness, or pain in the arm or jaw</td><td>Same takeover</td></tr>
+      <tr data-rule="hypo_severe|hypo_symptomatic|hypo_emerg"><td>Sugar below 54, or below 70 with confusion or fainting</td><td>Takeover, plus first aid: 3 spoons of sugar, check again in 15 minutes</td></tr>
+      <tr data-rule="hyper_crisis|hyperglyc_emerg|dka|sugar_crisis|hyper_symptomatic"><td>Sugar above 400 with vomiting, confusion or breathlessness</td><td>Same takeover</td></tr>
+      <tr data-rule="unconscious|seizure|haematemesis|vomit_blood|hematemesis|red_flag"><td>Unconscious, a seizure, or vomiting blood</td><td>Same takeover</td></tr>
+    </tbody>
+    <tbody class="g-check">
+      <tr data-rule="bp_high|bp_severe|bp_180|bp_very_high|bp_urgency"><th scope="rowgroup" rowspan="7" class="lvl"><span class="ck">Call your doctor today</span></th><td>BP 180 over 110 or higher, with no symptoms</td><td>Spoken and shown, family nudged</td></tr>
+      <tr data-rule="bp_low|hypotension"><td>BP below 90 over 60, with dizziness or fainting</td><td>Spoken and shown, family nudged</td></tr>
+      <tr data-rule="hypo_mild|hypo_moderate|sugar_low|hypo$"><td>Sugar 54 to 69</td><td>First aid on screen, then call the doctor</td></tr>
+      <tr data-rule="hyper_high|sugar_high|hyperglyc|sugar_300"><td>Sugar above 300</td><td>Spoken and shown, family nudged</td></tr>
+      <tr data-rule="fever"><td>Fever for three days or more, with diabetes</td><td>Spoken and shown</td></tr>
+      <tr data-rule="foot"><td>A wound on the foot, with diabetes</td><td>Spoken and shown</td></tr>
+      <tr data-rule="missed_meds|adherence"><td>Tablets missed three days running</td><td>A nudge to the family, not the doctor</td></tr>
+    </tbody>
+    <tbody class="g-log">
+      <tr data-rule="__logged"><th scope="row" class="lvl"><span class="lg">Noted</span></th><td>Anything else</td><td>“Noted. See you tomorrow.” Today’s tile and the streak. No verdict on her health.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 7. LANGUAGE-FAIR AND PRIVATE BY CONSTRUCTION -->
+<section class="fair" id="fair" aria-labelledby="fair-title">
+  <div class="fair-head" data-reveal><h2 id="fair-title" class="h2">Fair to her language.<br>Silent about her data.</h2></div>
+  <div class="rows">
+    <article class="row" data-reveal>
+      <p class="side"><span class="side-n">13.04×</span>the most an Indian language pays per interaction, against English at 1×</p>
+      <div class="row-text">
+        <h3 class="h3">Her side runs on zero tokens</h3>
+        <p class="body">Indian languages pay 4.08 to 13.04 times what English pays for the same interaction under a common tokenizer (“The English Default”, Arora et al., 2026). So Paati’s whole path runs on rules, number parsers and pre-recorded human voice. No model, no language tax. <a class="textlink" href="/app#label">Read Nabz’s Language Nutrition Label</a></p>
+      </div>
+      <div class="pic"><img class="row-pic w240 r45" src="/landing/label.jpg" width="480" height="600" alt="The Language Nutrition Label: per-language recognition, human voice clips and test coverage, computed from the code" loading="lazy" decoding="async" data-shot></div>
+    </article>
+    <article class="row" data-reveal>
+      <p class="side"><span class="side-n">1</span>call to an AI model, optional, to put her words into English for the doctor</p>
+      <div class="row-text">
+        <h3 class="h3">English appears once, for the doctor</h3>
+        <p class="body">Her words stay in Tamil all the way through. The only English is on the doctor’s screen, through one optional direct call from her language to English. No hidden English pivot in between.</p>
+      </div>
+      <div class="pic"><img class="row-pic w320 r32" src="/landing/doctor-clean.jpg" width="822" height="548" alt="What she said, with fillers struck through, beside the clean English the doctor reads" loading="lazy" decoding="async" data-shot></div>
+    </article>
+    <article class="row" data-reveal>
+      <p class="side"><span class="side-n">0</span>servers holding her readings</p>
+      <div class="row-text">
+        <h3 class="h3">Her month stays on her phone</h3>
+        <p class="body">No account, no server database. Readings live on the device. When the AI tidies a sentence, it gets the words only: no name, no number, no age, and nothing is logged.</p>
+      </div>
+      <div class="pic"><img class="row-pic w180 r11" src="/landing/app-home.jpg" width="360" height="360" alt="The patient home screen: a 30-day streak and the last days as large BP and sugar tiles" loading="lazy" decoding="async" data-shot></div>
+    </article>
+    <article class="row" data-reveal>
+      <p class="side"><span class="side-n">#</span>everything after it in a link stays in the browser</p>
+      <div class="row-text">
+        <h3 class="h3">The doctor’s link carries the month itself</h3>
+        <p class="body">“Show my doctor” makes a QR code. The month is compressed into the part of the link after the #, which browsers never send to a server. The doctor scans it and reads; Nabz never holds the data. Prints, copies, and exports FHIR R4.</p>
+      </div>
+      <div class="pic"><img class="row-pic w240 r45" src="/landing/doctor-qr.jpg" width="480" height="600" alt="The Show my doctor screen with a QR code" loading="lazy" decoding="async" data-shot></div>
+    </article>
+  </div>
+</section>
+
+<!-- 8. WHO PAYS, WHY NOW -->
+<section class="pays" id="pays" aria-labelledby="pays-title">
+  <div class="aurora aurora-calm" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h2 id="pays-title" class="h2" data-reveal>Who pays,<br>and why now.</h2>
+  <div class="pays-body">
+    <div class="now glass" data-reveal>
+      <h3 class="h3">Why now</h3>
+      <p>The rails exist. ABDM has issued 93.95 crore ABHA health IDs and speaks FHIR, which Nabz already exports.</p>
+      <p>The gap is named. WHO counts 67 million Indians who need effective blood-pressure treatment to reach even 50 percent control.</p>
+      <p>Browsers now listen in Tamil and Hindi, so a voice check-in needs no app store, no account and no typing.</p>
+      <p>The elders are coming. India’s 60-plus population more than doubles by 2050.</p>
+    </div>
+    <div class="paywrap glass" data-reveal>
+    <h3 class="h3">Payers</h3>
+    <table class="paytable">
+      <caption class="sr">Who pays for Nabz</caption>
+      <thead class="sr"><tr><th scope="col">Payer</th><th scope="col">What they get</th><th scope="col">Model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Families</th><td>A parent’s daily reading, from another city</td><td>Monthly plan</td></tr>
+        <tr><th scope="row">Doctors and clinics</th><td>Thirty days between visits, read in fifteen seconds</td><td>Per patient</td></tr>
+        <tr><th scope="row">Pharma support programmes</th><td>Adherence to the medicines they already support</td><td>Sponsored</td></tr>
+        <tr><th scope="row">Insurers</th><td>Blood pressure controlled before it becomes a stroke claim</td><td>Per member</td></tr>
+        <tr><th scope="row">Government</th><td>The India Hypertension Control Initiative needs follow-up at home</td><td>State programme</td></tr>
+        <tr><th scope="row">ABDM rails</th><td>93.95 crore ABHA IDs as of July 2026; Nabz already exports FHIR R4</td><td>Integration</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TEAM -->
+<section class="team" aria-labelledby="team-title">
+  <h2 id="team-title" class="sr">Team</h2>
+  <div class="team-card glass" data-reveal>
+    <span class="mono-cap" aria-hidden="true">TA</span>
+    <p class="bio"><strong>Tanmay Arora</strong> builds Nabz, as lead author of “The English Default” (2026), which measured what Indian languages pay when software assumes English. Nabz is that paper made into care.</p>
+    <aside class="team-facts">
+      <p><strong>Built in</strong>India</p>
+      <p><strong>Paper</strong>The English Default, 2026</p>
+      <p><strong>Company</strong>Kresera Technologies</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 10. CLOSE -->
+<section class="close" aria-labelledby="close-title">
+  <div class="aurora aurora-deep" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="strip">
+    <img src="/landing/app-emergency.jpg" width="780" height="920" alt="The emergency takeover in Tamil: call 108 now, with one large 108 button and a message to Karthik" loading="lazy" decoding="async" data-shot>
+    <img src="/landing/app-checkin-wide.jpg" width="780" height="600" alt="A check-in reading 180 by 90 read back in Tamil" loading="lazy" decoding="async" data-shot>
+    <img src="/landing/doctor-trend.jpg" width="780" height="568" alt="The doctor’s 30-day BP and sugar trend charts" loading="lazy" decoding="async" data-shot>
+  </div>
+  <div class="band">
+    <h2 id="close-title" class="statement">Hear one morning, start to finish: <a href="/app?demo=ta">play the live demo</a>.</h2>
+    <p class="small">Runs in your browser. Works in Tamil, Hindi and English, with Bengali, Telugu, Kannada and Marathi on the way.</p>
+    <div class="actions">
+      <a class="btn btn-light btn-big" href="/app?demo=ta">Try the live demo</a>
+      <a class="btn btn-glass btn-big" data-doctor-link href="/app?demo=ta">I’m a doctor: show me a patient’s month</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-cols">
+    <div><p class="f1">Try it</p><a href="/app?demo=ta">Live demo, Tamil</a><a href="/app?demo=hi">Live demo, Hindi</a><a href="/app?demo=en">Live demo, English</a></div>
+    <div><p class="f1">Look inside</p><a data-doctor-link href="/app?demo=ta">Doctor’s view</a><a href="/app#label">Language Nutrition Label</a><a href="#safety">Alert rules</a></div>
+    <div><p class="f1">Not a medical device.</p><p>In an emergency call <a href="tel:108">108</a> / <a href="tel:112">112</a>.</p></div>
+    <div><p class="f1">Built for India Runs on Voice</p><p>Scaler × Wispr Flow, 2026</p></div>
+  </div>
+  <p class="bigmark" aria-hidden="true">nabz</p>
+  <p class="legal">Not a medical device. In an emergency call 108 / 112. Built for India Runs on Voice (Scaler × Wispr Flow).</p>
+</footer>
+
+<script type="module" src="/src/landing.ts"></script>
+</body>
+</html>

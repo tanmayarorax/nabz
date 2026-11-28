@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.env*
+.taste-skill/
+tasks/
+video/*.mp4
+video/raw/
+dist-server
+!.env.example

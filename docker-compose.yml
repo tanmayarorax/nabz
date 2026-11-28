@@ -1,0 +1,9 @@
+services:
+  nabz:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false   # every key is optional; the app runs without any
+    restart: unless-stopped
