@@ -2,6 +2,7 @@
 // this adds the "filler removed" move, the language toggle, the human greeting, the doctor link,
 // the live rules check, the month diagram and the reveals. Engines load lazily so first paint stays light.
 import type { BP, Checkin, Flag, Level, Profile, Sugar, SymptomHit } from './types.js';
+import { initFx, prepReveals } from './fx.js';
 
 type HeroLang = 'ta' | 'hi' | 'en';
 interface HeroLine { who: string; h1: string; said: Array<[string, boolean]>; clean: string; name: string }
@@ -368,8 +369,10 @@ function init(): void {
   wireDemo();
   wireLoop();
   drawMonth();
+  prepReveals();
   wireReveals();
   wireMotion();
+  initFx();
   matchMedia('(max-width: 760px)').addEventListener('change', () => drawMonth(true));
   const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 600));
   idle(() => void loadDemo());

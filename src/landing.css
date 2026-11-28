@@ -434,15 +434,12 @@ cite { font-style: normal; }
 }
 .play:hover { transform: translateX(-50%) scale(1.04); }
 .play svg { width: 20px; height: 20px; fill: currentColor; }
-.shot { padding: 10px; }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 20px; background: var(--paper-2); }
+.shot { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.shot img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top center; border-radius: 20px; background: var(--paper-2); }
 .shot-doctor { grid-column: 2 / 4; grid-row: 1; }
 .shot-family { grid-column: 2; grid-row: 2; }
-.shot figcaption {
-  position: absolute; left: 22px; bottom: 22px; right: 22px; width: fit-content; max-width: calc(100% - 44px);
-  background: rgb(14 16 12 / .84); color: #fff; font-size: 14px; line-height: 1.35; padding: 9px 14px; border-radius: 14px;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-}
+.shot figcaption { flex: none; padding: 2px 8px 4px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.shot figcaption::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: #9BC53D; box-shadow: 0 0 10px rgb(155 197 61 / .8); vertical-align: 1px; }
 .quote {
   grid-column: 3; grid-row: 2; padding: clamp(24px, 2.6vw, 40px);
   font: 400 clamp(26px, 2.3vw, 36px)/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink);
@@ -676,7 +673,13 @@ cite { font-style: normal; }
   .js .stage { opacity: 0; animation: stage-in 1300ms var(--ease-out) 250ms forwards; }
   .bob { animation: bob 7s ease-in-out infinite alternate; animation-delay: var(--b, 0s); }
   .js [data-reveal]:not(.in) { opacity: 0; transform: translateY(28px); }
-  .js [data-reveal] { transition: opacity .8s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0ms); }
+  .js [data-reveal] { transition: opacity .8s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); transition-delay: var(--d, 0ms); }
+  .js [data-reveal][data-fx="zoom"]:not(.in) { transform: translateY(48px) scale(.93); filter: blur(10px); }
+  .js [data-reveal][data-fx="left"]:not(.in) { transform: translateX(-40px); }
+  .fx-tilt { transition: rotate .6s var(--ease-out); }
+  .fx-tilt:hover { transition: rotate .15s linear; }
+  :has(> .fx-tilt) { perspective: 1200px; }
+  .btn { transition: transform .18s var(--ease-out), background-color .18s, box-shadow .18s, translate .35s var(--ease-out); }
   .js .month:not(.in) .zone-a rect { opacity: 0; }
   .js .month .zone-a rect, .js .month .zone-b rect, .js .month .zone-c rect { transition-delay: calc(var(--k, 0) * 6ms); }
   .js .month:not(.in) .zone-b rect { opacity: 0; transform: translateX(-30px); }
@@ -700,3 +703,11 @@ cite { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- motion layer (src/fx.ts) ---------- */
+.fx-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.gl-on > .aurora { display: none; }
+.close > :not(.fx-gl):not(.aurora) { position: relative; z-index: 1; }
+.fx-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 100; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #D4F36B, #B9A8FF); box-shadow: 0 0 14px rgb(212 243 107 / .7); pointer-events: none; }
+.fx-tilt { transform-style: preserve-3d; }

@@ -13,14 +13,14 @@ describe('vercel.json security headers', () => {
 
   it('keeps cleanUrls', () => expect(config.cleanUrls).toBe(true));
 
-  it('blocks framing, plugins and base hijack', () => {
+  it('blocks cross-site framing (the landing frames its own /app demo), plugins and base hijack', () => {
     const csp = get('Content-Security-Policy') ?? '';
-    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain("frame-ancestors 'self'");
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("base-uri 'none'");
     // script-src would break the landing's inline script until it moves to a file.
     expect(csp).not.toMatch(/script-src|default-src/);
-    expect(get('X-Frame-Options')).toBe('DENY');
+    expect(get('X-Frame-Options')).toBe('SAMEORIGIN');
   });
 
   it('sets nosniff, referrer and permissions (mic only for self)', () => {
